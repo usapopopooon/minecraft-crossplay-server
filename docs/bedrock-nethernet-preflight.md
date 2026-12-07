@@ -1,5 +1,10 @@
 # Bedrock 26.60 / NetherNet preparation
 
+Historical transport preparation and November release record. Dual transport
+was enabled in production on 2026-11-05. The December candidate retains this
+network/authentication design and has separate
+[Paper 26.3 release gates](paper-26.3-upgrade-20261208.md).
+
 Status: **production rollout authorized on 2026-11-05 JST; verification pending**.
 The 2026-11-04 preparation did not change production. The subsequent release
 authorization covers this exact candidate, scoped relay/firewall additions and

@@ -2,29 +2,29 @@
 
 Paper, Geyser, and Floodgate configuration for the Chill Cafe cross-play server.
 
-The conservative upgrade candidate pins Paper **26.2 build 135** and retains
-all existing plugin versions and connection settings. This is preparation only:
-the production server was still running Paper 26.2 build 92 when inspected on
-2026-11-04. Do not push or deploy this candidate before completing the
-[upgrade preflight](docs/paper-upgrade-preflight.md) and a verified full backup.
-Paper 26.3 was tested but is held because the current Geyser fails to initialize
-on it; updating Geyser also requires a separately approved Bedrock transport
-plan. That additional preparation is now available as the explicit
-`docker-compose.nethernet.yml` overlay: it retains Paper 26.2 build 135, updates
-Geyser to 2.12.1 build 1286 and ViaVersion/ViaBackwards to 5.12.2, and adds
-NetherNet alongside legacy RakNet. It is **not active in production** and is not
-selected by the base Compose file. See the
-[Bedrock transport preflight](docs/bedrock-nethernet-preflight.md) before selecting
-it; `docker-compose.nethernet.coolify.yml` is the tested single-file equivalent
-for Coolify. The public relay and firewall also require an approved maintenance window.
+Production uses the explicit dual-transport entry point
+`docker-compose.nethernet.coolify.yml`, equivalent to `docker-compose.yml` plus
+`docker-compose.nethernet.yml`. The December upgrade candidate pins Paper
+**26.3 build 273 (STABLE)**, Geyser 2.12.1 build 1321, ViaVersion/ViaBackwards
+5.12.3 and Multiverse-Core 5.8.2. Its production rollout is authorized but
+requires the backup, native migration tests and announced restart recorded in
+the [December upgrade preflight](docs/paper-26.3-upgrade-20261208.md).
+The November release already enabled NetherNet alongside legacy RakNet;
+this update does not change transports, ports, relay rules or authentication.
+The previous Geyser-1245 failure on Paper 26.3 is historical, not evidence that
+the newer candidate has passed its own runtime checks.
 The earlier Enderman/experience behavior
 investigation is not declared resolved by a dependency update.
 
-itzg/minecraft-server 2026.8.0 remains unchanged. In the base Compose file,
+itzg/minecraft-server 2026.8.0 and Java 25 remain unchanged. The standalone base
+Compose is a retained legacy configuration, not the active deployment: it keeps
+Paper 26.2 build 135,
 Geyser 2.11.3 build 1245
 (Bedrock through 26.51), Floodgate 2.2.5 build 141, ViaVersion/ViaBackwards 5.11.0,
 Multiverse-Core 5.8.1, Multiverse-Portals 5.3.0, and Multiverse-NetherPortals
-5.1.0 are retained. Startup cleanup is limited to
+5.1.0. Never select that legacy base to downgrade data already saved by 26.3.
+Floodgate, Portals, NetherPortals and the isolated inventory package are
+unchanged in the December candidate. Startup cleanup is limited to
 those seven plugin JAR families and the replaced official inventory JAR so
 persisted copies are replaced by the pinned artifacts; unrelated plugins are
 not removed.
@@ -267,7 +267,7 @@ different pre-created network name is required. Never publish TCP/25575.
 
 ## Additional world and inventory groups
 
-Multiverse-Core 5.8.1 exposes the existing world as `world_1` and the additional
+Multiverse-Core exposes the existing world as `world_1` and the additional
 normal world, generated with seed `259`, as `world_2`. All six dimensions have
 survival as their configured default. Only the normal `world_2` dimension
 allows players to select creative mode with `/mode`; `world_1` and all four

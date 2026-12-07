@@ -7,4 +7,5 @@ world/
 logs/
 event-bridge/target/
 multiverse-inventories-isolated/target/
+deployment/native-probe/target/
 !.env.example

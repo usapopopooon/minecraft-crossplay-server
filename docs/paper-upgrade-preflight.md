@@ -1,5 +1,9 @@
 # Conservative Paper upgrade preflight
 
+Historical November preparation record. Its conservative candidate was released
+on 2026-11-05. For the currently authorized December update and new release
+gates, see [Paper 26.3 upgrade](paper-26.3-upgrade-20261208.md).
+
 Status: **conservative candidate prepared locally; NOT deployed; production
 release requires approval and the checks below**.
 Inspection date: 2026-11-04 (Asia/Tokyo).

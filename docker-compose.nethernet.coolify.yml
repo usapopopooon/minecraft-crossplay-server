@@ -29,17 +29,17 @@ services:
       - MEMORY=6G
       - MODE=survival
       - |
-        MODRINTH_PROJECTS=viaversion:Fkfcr89K
-        viabackwards:WFO37e8T
+        MODRINTH_PROJECTS=viaversion:MBRBVfoZ
+        viabackwards:Z5xofDU6
       - MOTD=${MINECRAFT_MOTD:-Chill Cafe cross-play server}
       - ONLINE_MODE=TRUE
       - OVERRIDE_WHITELIST=FALSE
-      - PAPER_BUILD=135
+      - PAPER_BUILD=273
       - PATCH_DEFINITIONS=/usapo-nethernet-patches
       - |
-        PLUGINS=https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1286/downloads/spigot
+        PLUGINS=https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1321/downloads/spigot
         https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot
-        https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.1/multiverse-core-5.8.1.jar
+        https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.2/multiverse-core-5.8.2.jar
         https://github.com/Multiverse/Multiverse-Portals/releases/download/5.3.0/multiverse-portals-5.3.0.jar
         https://github.com/Multiverse/Multiverse-NetherPortals/releases/download/5.1.0/multiverse-netherportals-5.1.0.jar
       - RCON_PASSWORD=${MINECRAFT_RCON_PASSWORD:?Set the Minecraft RCON password}
@@ -53,7 +53,7 @@ services:
       - TZ=Asia/Tokyo
       - USAPO_BONUSES_ENABLED=${USAPO_BONUSES_ENABLED:-true}
       - USE_AIKAR_FLAGS=TRUE
-      - VERSION=26.2
+      - VERSION=26.3
       - VIEW_DISTANCE=16
       - CFG_BEDROCK_WEBRTC_ADDRESS=${MINECRAFT_BEDROCK_PUBLIC_IPV4:?Set the verified public relay IPv4}:19133
     healthcheck:

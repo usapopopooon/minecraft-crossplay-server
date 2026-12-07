@@ -61,13 +61,26 @@ class NetherNetDeploymentTests(unittest.TestCase):
         self.assertNotIn("CFG_BEDROCK_WEBRTC_ADDRESS", env)
         self.assertEqual(len(self.base["services"]["minecraft"]["ports"]), 2)
 
-    def test_overlay_only_changes_transport_dependencies_and_ports(self):
+    def test_upgrade_runtime_is_explicit_and_legacy_base_stays_pinned(self):
+        old = self.base["services"]["minecraft"]["environment"]
+        self.assertEqual((old["VERSION"], old["PAPER_BUILD"]), ("26.2", "135"))
+        for rendered in (self.candidate, json.loads(compose(single_file=True).stdout)):
+            with self.subTest(single_file=rendered is not self.candidate):
+                env = rendered["services"]["minecraft"]["environment"]
+                self.assertEqual((env["VERSION"], env["PAPER_BUILD"]), ("26.3", "273"))
+                self.assertIn("versions/2.12.1/builds/1321/", env["PLUGINS"])
+                self.assertIn("Multiverse-Core/releases/download/5.8.2/multiverse-core-5.8.2.jar",
+                              env["PLUGINS"])
+                self.assertEqual(env["MODRINTH_PROJECTS"].splitlines(),
+                                 ["viaversion:MBRBVfoZ", "viabackwards:Z5xofDU6"])
+
+    def test_overlay_only_changes_runtime_pins_transport_dependencies_and_ports(self):
         base = copy.deepcopy(self.base)
         candidate = copy.deepcopy(self.candidate)
         for config in (base, candidate):
             service = config["services"]["minecraft"]
             service.pop("ports")
-            for key in ("PATCH_DEFINITIONS", "PLUGINS", "MODRINTH_PROJECTS",
+            for key in ("VERSION", "PAPER_BUILD", "PATCH_DEFINITIONS", "PLUGINS", "MODRINTH_PROJECTS",
                         "CFG_BEDROCK_WEBRTC_ADDRESS"):
                 service["environment"].pop(key, None)
         self.assertEqual(base, candidate)
@@ -75,10 +88,15 @@ class NetherNetDeploymentTests(unittest.TestCase):
     def test_dependency_pins(self):
         old = self.base["services"]["minecraft"]["environment"]
         new = self.candidate["services"]["minecraft"]["environment"]
-        self.assertEqual(old["PLUGINS"].splitlines()[1:], new["PLUGINS"].splitlines()[1:])
-        self.assertIn("versions/2.12.1/builds/1286/", new["PLUGINS"])
+        old_plugins, new_plugins = old["PLUGINS"].splitlines(), new["PLUGINS"].splitlines()
+        self.assertEqual(len(old_plugins), len(new_plugins))
+        for index in (1, 3, 4):  # Floodgate, Portals and NetherPortals stay pinned.
+            self.assertEqual(old_plugins[index], new_plugins[index])
+        self.assertIn("Multiverse-Core/releases/download/5.8.1/multiverse-core-5.8.1.jar", old_plugins[2])
+        self.assertIn("Multiverse-Core/releases/download/5.8.2/multiverse-core-5.8.2.jar", new_plugins[2])
+        self.assertIn("versions/2.12.1/builds/1321/", new["PLUGINS"])
         self.assertEqual(new["MODRINTH_PROJECTS"].splitlines(),
-                         ["viaversion:Fkfcr89K", "viabackwards:WFO37e8T"])
+                         ["viaversion:MBRBVfoZ", "viabackwards:Z5xofDU6"])
 
     def test_rendered_topology(self):
         validate(self.candidate, allow_test_address=True)
@@ -165,7 +183,8 @@ class NetherNetDeploymentTests(unittest.TestCase):
             validate(candidate, allow_test_address=True)
 
     def test_auth_and_version_drift_rejected(self):
-        for key, value in (("VERSION", "26.3"), ("PAPER_BUILD", "latest"),
+        for key, value in (("VERSION", "26.2"), ("VERSION", "26.4-rc-1"),
+                           ("PAPER_BUILD", "135"), ("PAPER_BUILD", "latest"),
                            ("ONLINE_MODE", "FALSE"), ("ENABLE_WHITELIST", "FALSE")):
             with self.subTest(key=key):
                 candidate = copy.deepcopy(self.candidate)

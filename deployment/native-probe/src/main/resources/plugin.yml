@@ -1,0 +1,14 @@
+name: UpgradeProbe
+version: 1.0.0
+main: net.usapo.testing.UpgradeProbe
+api-version: '26.2'
+description: Isolated upgrade acceptance fixture; never deploy to production.
+depend: [UsapoEventBridge, Multiverse-Core, Multiverse-Inventories]
+softdepend: [Multiverse-Portals, Multiverse-NetherPortals, Geyser-Spigot, floodgate, ViaVersion]
+commands:
+  upgrade-probe:
+    permission: upgradeprobe.control
+    usage: /upgrade-probe <setup|baseline|profiles|verify|runtime|transport|names>
+permissions:
+  upgradeprobe.control:
+    default: op

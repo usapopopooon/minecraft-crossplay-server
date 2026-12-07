@@ -26,10 +26,13 @@ jobs:
           cache-dependency-path: |
             event-bridge/pom.xml
             multiverse-inventories-isolated/pom.xml
+            deployment/native-probe/pom.xml
       - name: Test Paper event bridge
         run: mvn --batch-mode --no-transfer-progress --file event-bridge/pom.xml verify
       - name: Verify isolated Multiverse-Inventories artifact
         run: mvn --batch-mode --no-transfer-progress --file multiverse-inventories-isolated/pom.xml verify
+      - name: Compile isolated upgrade acceptance probe
+        run: mvn --batch-mode --no-transfer-progress --file deployment/native-probe/pom.xml verify
       - name: Validate Docker Compose
         env:
           MINECRAFT_BIND_IP: 127.0.0.1

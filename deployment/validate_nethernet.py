@@ -29,8 +29,8 @@ def validate(config, *, allow_test_address=False):
     if not allow_test_address and not address.is_global:
         raise ValueError("The advertised relay IPv4 must be globally reachable")
     expected = {
-        "VERSION": "26.2",
-        "PAPER_BUILD": "135",
+        "VERSION": "26.3",
+        "PAPER_BUILD": "273",
         "PATCH_DEFINITIONS": "/usapo-nethernet-patches",
         "MAX_PLAYERS": "20",
         "ONLINE_MODE": "TRUE",
@@ -40,15 +40,15 @@ def validate(config, *, allow_test_address=False):
     if any(str(env.get(key)) != value for key, value in expected.items()):
         raise ValueError("Candidate version, patch selection or admission settings differ")
     expected_plugins = [
-        "https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1286/downloads/spigot",
+        "https://download.geysermc.org/v2/projects/geyser/versions/2.12.1/builds/1321/downloads/spigot",
         "https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/141/downloads/spigot",
-        "https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.1/multiverse-core-5.8.1.jar",
+        "https://github.com/Multiverse/Multiverse-Core/releases/download/5.8.2/multiverse-core-5.8.2.jar",
         "https://github.com/Multiverse/Multiverse-Portals/releases/download/5.3.0/multiverse-portals-5.3.0.jar",
         "https://github.com/Multiverse/Multiverse-NetherPortals/releases/download/5.1.0/multiverse-netherportals-5.1.0.jar",
     ]
     if env.get("PLUGINS", "").splitlines() != expected_plugins:
         raise ValueError("The resolved plugin URLs differ from the tested candidate")
-    if env.get("MODRINTH_PROJECTS", "").splitlines() != ["viaversion:Fkfcr89K", "viabackwards:WFO37e8T"]:
+    if env.get("MODRINTH_PROJECTS", "").splitlines() != ["viaversion:MBRBVfoZ", "viabackwards:Z5xofDU6"]:
         raise ValueError("The resolved Via versions differ from the tested candidate")
     published = service.get("ports", [])
     expected_ports = {(25565, "tcp"), (19132, "udp"), (19132, "tcp"), (19133, "udp")}
